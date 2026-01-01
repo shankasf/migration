@@ -1,0 +1,56 @@
+# Multi-Agent System Configuration
+
+# OpenAI Configuration
+openai:
+  model: "gpt-4-turbo-2024-04-09"  # Using GPT-4 Turbo (latest available)
+  temperature: 0.1
+  max_tokens: 4000
+
+# File Paths
+paths:
+  reference_docs: "./reference docs"
+  dbt_models: "."
+  template_file: "./reference docs/contractAdditionalInformationtemplate-AI-Input.xlsx"
+  mapping_file: "./reference docs/AMS_Maps_AI_Input.xlsx"
+  base_model_input: "./reference docs/AMS_AI_DBT_ADD_INFO-input.txt"
+  staging_model_input: "./reference docs/AMS_AI_DBT_STG_ADD_INF-input.txt"
+  base_model_human: "./reference docs/ALM_AI_DBT_ADD_INFO-human.txt"
+  staging_model_human: "./reference docs/ALM_AI_DBT_STG_ADD_INF-human.txt"
+
+# Agent Configuration
+agents:
+  coordinator:
+    enabled: true
+    max_retries: 3
+
+  template_parser:
+    enabled: true
+    excel_sheet: "Additionalinfo_22072025"
+
+  mapping_analyzer:
+    enabled: true
+    excel_sheet: "Additional information-1July24"
+
+  sql_generator:
+    enabled: true
+    validate_syntax: true
+
+  staging_generator:
+    enabled: true
+    validate_syntax: true
+
+  validator:
+    enabled: true
+    check_syntax: true
+    check_logic: true
+
+  file_writer:
+    enabled: true
+    backup: true
+    backup_suffix: ".backup"
+
+# Processing Configuration
+processing:
+  batch_mode: true
+  max_fields_per_batch: 10
+  parallel_processing: false
