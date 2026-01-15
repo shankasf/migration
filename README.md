@@ -336,36 +336,12 @@ migration/
 
 ## Troubleshooting
 
-### Windows Unicode Error
-```
-UnicodeEncodeError: 'charmap' codec can't encode character
-```
-**Solution**: Set UTF-8 encoding before running:
-```bash
-export PYTHONUTF8=1
-python main.py --fields division
-```
-
-### API Key Error
-```
-❌ Error: OPENAI_API_KEY not set
-```
-**Solution**: Set your OpenAI API key in `.env` file or as environment variable.
-
-### Max Tokens Error
-```
-max_tokens is too large: 8000
-```
-**Solution**: The system uses max_tokens=4000 which is compatible with GPT-4. If you encounter this error, check that the agent files have not been modified.
-
-### Template/Mapping File Not Found
-**Solution**: Ensure file paths in `config/config.yaml` are correct and files exist.
-
-### Field Not Found
-**Solution**: Check that the field name matches exactly (case-insensitive) with the template/mapping files.
-
-### Invalid Table Reference (e.g., CM_CONTRACT)
-**Solution**: The system should map source table names to DBT model aliases. If you see raw table names like `CM_CONTRACT`, the mapping needs correction. The correct alias is `sc` for `sys_contract`.
+| Issue | Solution |
+|-------|----------|
+| Windows Unicode Error | Set `export PYTHONUTF8=1` before running |
+| API Key Error | Set your OpenAI API key in `.env` file |
+| Template/Mapping File Not Found | Check file paths in `config/config.yaml` |
+| Field Not Found | Verify field name matches template/mapping files |
 
 ---
 
