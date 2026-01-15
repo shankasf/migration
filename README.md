@@ -100,9 +100,11 @@ Specify custom output paths for generated SQL:
 
 ```bash
 python main.py --fields supplier_performance_reporting \
-  --output-base custom_base_model.sql \
-  --output-staging custom_staging_model.sql
+  --output-base ./output/base_model.sql \
+  --output-staging ./output/staging_model.sql
 ```
+
+Output files are saved to the specified paths. Create an `output/` folder to keep generated files organized.
 
 ## Configuration
 
@@ -126,7 +128,7 @@ agents:
   # Enable/disable individual agents
   template_parser:
     enabled: true
-    excel_sheet: "Additionalinfo_22072025"
+    excel_sheet: "Table Fields"  # Worksheet name in template Excel file
 
   file_writer:
     enabled: true
@@ -230,8 +232,10 @@ migration/
 ├── main.py                          # Main entry point
 ├── requirements.txt                 # Python dependencies
 ├── .env.example                     # Environment variables template
+├── .env                             # Your API key (not in git)
 ├── config/
 │   └── config.yaml                  # System configuration
+├── output/                          # Generated SQL files (not in git)
 ├── agents/
 │   ├── base_agent.py               # Base agent class
 │   ├── coordinator_agent.py        # Workflow orchestrator
@@ -256,11 +260,27 @@ migration/
 
 ## Troubleshooting
 
+### Windows Unicode Error
+```
+UnicodeEncodeError: 'charmap' codec can't encode character
+```
+**Solution**: Set UTF-8 encoding before running:
+```bash
+export PYTHONUTF8=1
+python main.py --fields division
+```
+
 ### API Key Error
 ```
 ❌ Error: OPENAI_API_KEY not set
 ```
 **Solution**: Set your OpenAI API key in `.env` file or as environment variable.
+
+### Max Tokens Error
+```
+max_tokens is too large: 8000
+```
+**Solution**: The system uses max_tokens=4000 which is compatible with GPT-4. If you encounter this error, check that the agent files have not been modified.
 
 ### Template/Mapping File Not Found
 **Solution**: Ensure file paths in `config/config.yaml` are correct and files exist.
