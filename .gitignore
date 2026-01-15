@@ -56,3 +56,10 @@ reference docs/*.docx
 
 # Claude artifacts
 .claude/
+tmpclaude-*
+
+# Output folder
+output/
+
+# VS Code upload
+.vscode-upload.json

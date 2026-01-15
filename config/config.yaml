@@ -25,7 +25,7 @@ agents:
 
   template_parser:
     enabled: true
-    excel_sheet: "Additionalinfo_22072025"
+    excel_sheet: "Table Fields"
 
   mapping_analyzer:
     enabled: true
